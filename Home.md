@@ -420,12 +420,15 @@ void operacionesfilas(generacion_2122 generacion[][NUM_COLUMNAS], int tipo, FILE
 
 En cada uno de los casos de la función _void operacionesfilas()_ se llama a una función que hemos introducido en una librería en un _archivo.h_, llamada 'LibreriaBubalongas.h'.
 
-"""#include "LibreriaBubalongas.h""""
+```
+#include "LibreriaBubalongas.h"
+```
 
 esta libreria nos ha permitido ahorrar espacio en el archivo main y nos ha permitido tener un llamamiento de llamadas mas efectivo.
-Por cada 
 
+Nuestro programa funciona de tal manera que permite al usuario elegir si quiere hacer sus estudios estadisticos por año y mes o por tipo de energia, por lo tanto las funciones estan repetidas en la libreria pero modificadas para que pudieran operar por filas o por columnas, ya que las dimensiones no eran iguales.
 
-
-
+A continuacion explicaremos las funciones que operaban por filas para evitar redundancia.
+### MEDIA
+Esta funcion recopila
 
