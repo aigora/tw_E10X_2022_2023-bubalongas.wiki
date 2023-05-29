@@ -417,6 +417,7 @@ void operacionesfilas(generacion_2122 generacion[][NUM_COLUMNAS], int tipo, FILE
 ```
 
 ## 4. Funciones
+### Uso de librerias externas
 
 En cada uno de los casos de la función _void operacionesfilas()_ se llama a una función que hemos introducido en una librería en un _archivo.h_, llamada 'LibreriaBubalongas.h'.
 
@@ -429,6 +430,159 @@ esta libreria nos ha permitido ahorrar espacio en el archivo main y nos ha permi
 Nuestro programa funciona de tal manera que permite al usuario elegir si quiere hacer sus estudios estadisticos por año y mes o por tipo de energia, por lo tanto las funciones estan repetidas en la libreria pero modificadas para que pudieran operar por filas o por columnas, ya que las dimensiones no eran iguales.
 
 A continuacion explicaremos las funciones que operaban por filas para evitar redundancia.
-### MEDIA
-Esta funcion recopila
+Elegimos usar funciones que retornaban por valor para esta parte del trabajo porque inicialmente teniamos una cosa diferente en mente de como iba a funcionar la funcion: void operaciones().
+
+Los argumentos de estas funciones son una mezcla de estructuras, variables y punteros que permiten a la funcion recibir del programa main los datos necesarios para poder operar como deberian. Los ptranscrip seran explicados mas adelante en esta wiki.
+
+### Media
+Esta funcion recopila los datos elegidos por el usuario y hace un sumatorio de dichos datos, loscual luego divide por el numero de datos para obtener una media aritmetica
+```
+float mediatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
+{
+    int i;
+    float media = 0, suma = 0;
+    
+    for(i = 0; i < columnas; i++)
+    {
+    	suma += matriz[filas][i].magnitud;
+	}
+	
+	media = suma / columnas;
+	
+	printf("\nLa media en %s es %f\n\n", matriz[filas][0].tipo, media);
+	
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+        fprintf(ptranscrip, "La media en %s es %f\n", matriz[filas][0].tipo, media);
+    
+	fclose(ptranscrip);
+	
+	return media;
+}
+```
+
+## Moda
+Esta segunda funcion va compararando uno a uno los datos elegidos por el usuario para encontar el dato que mas veces se repita y esnseña al usuario las veces que se ha repetido este dato por pantalla.
+```
+float modatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip)
+{  
+  int i, j;
+  int frecuencia[24] = {0};  // Inicializar arreglo de frecuencia con ceros
+  float moda;
+  int seRepite = 0;
+
+  for (i = 0; i < columnas; i++)
+  {
+  	frecuencia[i] = 1;
+  	
+  	for (j = i + 1; j < columnas; j++)
+  	{
+  		if (matriz[filas][i].magnitud == matriz[filas][j].magnitud)	
+  		{
+  			frecuencia[i]++;
+  			seRepite = 1;
+		}
+	}
+  }
+
+  if (!seRepite)
+  {
+    printf("\nNo hay moda.\n\n");
+    
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+    fprintf(ptranscrip,"\nNo hay moda.\n\n");
+    
+	fclose(ptranscrip);
+  }
+
+  for (i = 0; i < columnas; i++)
+  {
+  	if (frecuencia[i] > 1)
+  	{
+		printf("\nLa moda es %f y se repite %d veces.\n\n", matriz[filas][i].magnitud, frecuencia[i]);
+		
+		ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+  		fprintf(ptranscrip, "\nLa moda es %f y se repite %d veces.\n\n", matriz[filas][i].magnitud, frecuencia[i]);
+    
+  		fclose(ptranscrip);
+  		
+		break;
+	}
+  }
+  
+  return moda;
+}
+```
+En este archivo en especifico la funcion de la moda no aporta una gran valor al estudio estadistico ya que era muy improbable que un consumo se repitiera exactamente igual de un mes a otro.
+
+## Maximo y Minimo
+Estas dos funciones implementan unas lineas de codigo y funcionalidad similar por lo que por temas de espacio e eficiencia solo explicaremos una de ellas.
+Estas dos funciones funcionen de una manera parecida a la moda, ya que van comparando los datos uno a uno en orden para averiguar cual es el mayor o menor de ellos dependiendo de la preferencia del usuario.
+```
+float maxtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip)
+{ 
+  int i, ano=0;
+  float max=0;
+  char mes[10];
+  
+  max=matriz[filas][0].magnitud;
+  ano=matriz[filas][0].fecha.anyo;
+  strcpy(mes, matriz[filas][0].fecha.mes);
+  
+  for(i=1; i<columnas; i++)
+  {
+  	if(matriz[filas][i].magnitud>max)
+  	{
+  		max=matriz[filas][i].magnitud;
+  		ano=matriz[filas][i].fecha.anyo;
+  		strcpy(mes, matriz[filas][i].fecha.mes);
+    }
+  }
+  
+  printf("\nEl maximo en %s es %f y se dio en %s del %i\n\n", matriz[filas][0].tipo, max, mes, ano);
+  
+  ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+  fprintf(ptranscrip, "El maximo en %s es %f y se dio en %s del %i\n", matriz[filas][0].tipo, max, mes, ano);
+    
+  fclose(ptranscrip);
+  
+  return max;
+}
+
+```
+ Por temas de estetica no solo mostramos al usuario el maximo si no ademas en el fecha se dio o en que tipo se encuentra, para esto creamos variables que almacenen esos datos y usamos funciones de C como strcpy.
+
+## Suma
+Como bien se puede deducir del nombre de esta funcion su funcionalidad es la de un sumatorio, lo que hace es sumar todos los datos deseados por el usuario y mostrarlos en pantalla.
+```
+float sumtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
+{
+    int i;
+    float sum = 0;
+    
+    for(i = 0; i < columnas; i++)
+    {
+    	sum += matriz[filas][i].magnitud;
+	}
+	
+	printf("\nEl sumatorio de %s es %f\n\n", matriz[filas][0].tipo, sum);
+	
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+    fprintf(ptranscrip, "El sumatorio de %s es %f\n", matriz[filas][0].tipo, sum);
+    
+	fclose(ptranscrip);
+	
+	return sum;
+}
+```
+## Mediana
+
+
+
+
+
 
