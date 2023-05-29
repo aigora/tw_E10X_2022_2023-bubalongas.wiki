@@ -580,9 +580,59 @@ float sumtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, F
 }
 ```
 ## Mediana
+La función mediana la utilizaremos con la finalidad de encontrar el valor que se encuentra en medio cuando ordenamos los datos de mayor a menor y para ello utilizaremos un comando, que sera explicado en mas detalle mas adelante, que nos sirve para ordenar los datos de mayor a menor para luego tomar el valor central de los datos obtenidos. En este caso al ordenarlo por filas habra 24 valores y no se obtendra un valor central, por lo cual hallaremos la media de los valores almacenados en el vector mayor-menor en las posiciones 13 (v[12]) y 12 (v[11]). Si fuere por columnas, la media seria el valor 9 almacenado en el vector (v[8]).
 
-
-
-
-
-
+```
+float medianatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
+{
+	float mediana = 0;
+	int i,j,k=24, ano_mayor;
+	float v[24], mayor;
+	char cadenaaux[10];
+	date fechas[24];
+	
+	for (i=0; i < k; i++)
+	{
+		v[i]=matriz[filas][i].magnitud;
+	}
+	
+	for (i=0; i < k; i++)
+	{
+		fechas[i].anyo=matriz[filas][i].fecha.anyo;
+		strcpy(fechas[i].mes, matriz[filas][i].fecha.mes);
+	}
+	
+	
+	for( j=0; j<k-1; j++)
+	{
+		for (i=0; i < k-1; i++)
+		{
+			if (v[i]< v[i+1])
+				{
+				mayor = v[i];
+				v[i] =v[i+1];
+				v[i+1]=mayor;
+				ano_mayor = fechas[i].anyo;
+				fechas[i].anyo = fechas[i+1].anyo;
+				fechas[i+1].anyo = ano_mayor;
+				strcpy(cadenaaux, fechas[i].mes);
+				strcpy(fechas[i].mes, fechas[i+1].mes);
+				strcpy(fechas[i+1].mes, cadenaaux);
+				}
+		}
+		
+   	}
+   	
+   	mediana = ( v[11] + v[12] ) / 2.0;
+   	
+   	printf("\nLa mediana en %s es %f\n\n", matriz[filas][0].tipo, mediana);
+	
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+        fprintf(ptranscrip, "La mediana en %s es %f\n", matriz[filas][0].tipo, mediana);
+    
+	fclose(ptranscrip);	
+	
+	return mediana;
+}
+```
