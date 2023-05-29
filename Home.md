@@ -461,7 +461,7 @@ float mediatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas,
 }
 ```
 
-## Moda
+### Moda
 Esta segunda funcion va compararando uno a uno los datos elegidos por el usuario para encontar el dato que mas veces se repita y esnseña al usuario las veces que se ha repetido este dato por pantalla.
 ```
 float modatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip)
@@ -517,7 +517,7 @@ float modatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, 
 ```
 En este archivo en especifico la funcion de la moda no aporta una gran valor al estudio estadistico ya que era muy improbable que un consumo se repitiera exactamente igual de un mes a otro.
 
-## Maximo y Minimo
+### Maximo y Minimo
 Estas dos funciones implementan unas lineas de codigo y funcionalidad similar por lo que por temas de espacio e eficiencia solo explicaremos una de ellas.
 Estas dos funciones funcionen de una manera parecida a la moda, ya que van comparando los datos uno a uno en orden para averiguar cual es el mayor o menor de ellos dependiendo de la preferencia del usuario.
 ```
@@ -555,7 +555,7 @@ float maxtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, F
 ```
  Por temas de estetica no solo mostramos al usuario el maximo si no ademas en el fecha se dio o en que tipo se encuentra, para esto creamos variables que almacenen esos datos y usamos funciones de C como strcpy.
 
-## Suma
+### Suma
 Como bien se puede deducir del nombre de esta funcion su funcionalidad es la de un sumatorio, lo que hace es sumar todos los datos deseados por el usuario y mostrarlos en pantalla.
 ```
 float sumtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
@@ -579,7 +579,7 @@ float sumtipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, F
 	return sum;
 }
 ```
-## Mediana
+### Mediana
 La función mediana la utilizaremos con la finalidad de encontrar el valor que se encuentra en medio cuando ordenamos los datos de mayor a menor y para ello utilizaremos un comando, que sera explicado en mas detalle mas adelante, que nos sirve para ordenar los datos de mayor a menor para luego tomar el valor central de los datos obtenidos. En este caso al ordenarlo por filas habra 24 valores y no se obtendra un valor central, por lo cual hallaremos la media de los valores almacenados en el vector mayor-menor en las posiciones 13 (v[12]) y 12 (v[11]). Si fuere por columnas, la media seria el valor 9 almacenado en el vector (v[8]).
 
 ```
@@ -635,4 +635,37 @@ float medianatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columna
 	
 	return mediana;
 }
+```
+
+## Transcripción
+
+Para lograr dejar constancia de los cálculos estadísticos realizados por el programa creamos un archivo _.txt_ en el que se guardarán estos y el cual se alojará en la misma carpeta en la que esta el proyecto, de manera que tendremos fácil acceso a él.
+
+Para hacer esto comenzamos abriendo un archivo al que hemos llamado _"TrancripcionProyecto.txt"_ en modo escritura _"w"_  de esta manera:
+
+Cerrando por supuesto el archivo.
+
+```
+  ptranscrip = fopen("TrancripcionProyecto.txt", "w");
+  
+  fprintf(ptranscrip, "Esta es la transcripción del programa:\n");
+  
+  fclose(ptranscrip);
+```
+Para ir añadiendo las operaciones al archivo lo abrimos en el modo añadir _"a"_.
+
+```
+  ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+  fprintf(ptranscrip, "La media en %s es %f\n", matriz[filas][0].tipo, media);
+
+  fclose(ptranscrip);
+```
+Por último, cuando acaba el programa escribimos en la transcripción el texto _"Fin del programa"_ que indica que ha salido todo bien.
+```
+  ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+  fprintf(ptranscrip, "\nFin del programa.\n");
+  
+  fclose(ptranscrip);
 ```
