@@ -636,7 +636,75 @@ float medianatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columna
 	return mediana;
 }
 ```
+### Varianza
+Esta funcion sera utilizada para calcular la varianza de los datos recopilados en la matriz. En ella se realiza primero una declaracion de variables y posteriormente se caculará la varianza a partir del calculo de la media realizado anteriormente. Mas tarde, simplemete se sutiturian los datos de la formula para calcular el parametro varianza muestral. 
 
+```
+float varianzatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
+{
+	int i;
+    float media = 0, suma = 0, varianza = 0, varianza_numerador = 0;
+    
+    for(i = 0; i < columnas; i++)
+    {
+    	suma += matriz[filas][i].magnitud;
+	}
+	
+	media = suma / columnas;
+	
+	for(i = 0; i < columnas; i++)
+    {
+    	varianza_numerador += pow(matriz[filas][i].magnitud - media, 2);
+	}
+	
+	varianza = varianza_numerador / columnas;
+	
+	printf("\nLa varianza en %s es %f\n\n", matriz[filas][0].tipo, varianza);
+	
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+    fprintf(ptranscrip, "La varianza en %s es %f\n", matriz[filas][0].tipo, varianza);
+    
+	fclose(ptranscrip);	
+	
+	return varianza;
+}
+```
+### Desviacion tipica
+La funcion desviacion tipica tiene la misma finalidad y se realiza de manera analoga a la varianza, salvo que en esta se realiza al final una raiz cuadrada de la funcion varianza muestral.
+```
+float destipicatipo(generacion_2122 matriz[][NUM_COLUMNAS], int filas, int columnas, FILE *ptranscrip) 
+{
+	int i;
+    float media = 0, suma = 0, varianza = 0, varianza_numerador = 0, desviaciontipica = 0;
+    
+    for(i = 0; i < columnas; i++)
+    {
+    	suma += matriz[filas][i].magnitud;
+	}
+	
+	media = suma / columnas;
+	
+	for(i = 0; i < columnas; i++)
+    {
+    	varianza_numerador += pow(matriz[filas][i].magnitud - media, 2);
+	}
+	
+	varianza = varianza_numerador / columnas;
+	
+	desviaciontipica = sqrt(varianza);
+	
+	printf("\nLa desviacion tipica en %s es %f\n\n", matriz[filas][0].tipo, desviaciontipica);
+	
+	ptranscrip = fopen("TrancripcionProyecto.txt", "a");
+  
+    fprintf(ptranscrip, "La desviacion tipica en %s es %f\n", matriz[filas][0].tipo, desviaciontipica);
+    
+	fclose(ptranscrip);	
+	
+	return desviaciontipica;
+}
+```
 ## Transcripción
 
 Para lograr dejar constancia de los cálculos estadísticos realizados por el programa creamos un archivo _.txt_ en el que se guardarán estos y el cual se alojará en la misma carpeta en la que esta el proyecto, de manera que tendremos fácil acceso a él.
